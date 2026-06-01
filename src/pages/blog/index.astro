@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+// 全ブログの取得とソート
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout title="ブログ・活動だより一覧 | 西大寺北地域まちづくり協議会" description="西大寺北地域まちづくり協議会のブログ・活動だより一覧です。地域活動のレポートや、最新の「さいきただより」などをご覧いただけます。">
+  <div class="pb-24">
+    <!-- ページヘッダー -->
+    <header class="bg-cream bg-[url('/images/washi_background.png')] bg-repeat py-10 md:py-16 text-center border-b border-sub/15">
+      <div class="container">
+        <!-- Breadcrumbs -->
+        <nav class="inline-flex flex-wrap items-center justify-center gap-2 text-[0.85rem] text-text-muted mb-6" aria-label="現在位置">
+          <a href="/" class="hover:text-accent">ホーム</a>
+          <span class="text-sub">/</span>
+          <span class="text-main font-bold">ブログ・活動だより</span>
+        </nav>
+        
+        <h1 class="font-mincho text-[2rem] md:text-[2.8rem] font-bold text-main tracking-wide mb-3">ブログ・活動だより</h1>
+        <p class="text-sm text-text-muted tracking-wider">地域活動のレポートや、最新のお知らせを掲載しています</p>
+        <div class="w-20 h-[3px] bg-accent mx-auto mt-5 rounded-full"></div>
+      </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <section class="py-10 md:py-20">
+      <div class="container">
+        {sortedPosts.length === 0 ? (
+          <div class="text-center py-16 font-mincho">
+            <p class="text-lg text-text-muted mb-6">現在、投稿された記事はありません。</p>
+            <a href="/" class="inline-block bg-main text-base px-8 py-3 rounded-full font-bold text-sm transition-all duration-300 hover:bg-accent hover:-translate-y-0.5">ホームに戻る</a>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {sortedPosts.map((post) => (
+              <div>
+                <BlogCard post={post} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+</Layout>

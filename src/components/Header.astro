@@ -1,0 +1,141 @@
+---
+// Scoped header component refactored with Tailwind CSS v4
+---
+
+<header id="site-header" class="fixed top-0 left-0 w-full h-[65px] bg-base/80 backdrop-blur-md border-b border-sub/20 z-[100] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+  <div class="container h-full flex items-center justify-between">
+    <div class="flex items-center">
+      <a href="/" class="flex items-center gap-3">
+        <!-- Stamp-like logo -->
+        <span class="inline-flex items-center justify-center w-8 h-8 bg-accent text-base font-mincho font-bold text-lg rounded border border-accent shadow-[0_2px_5px_rgba(209,59,46,0.3)]">西</span>
+        <span class="font-mincho font-bold text-lg text-main tracking-wide max-w-[220px] md:max-w-none truncate">西大寺北地域まちづくり協議会</span>
+      </a>
+    </div>
+    
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="/#Top" class="nav-item">ホーム</a>
+      <a href="/#Message" class="nav-item">想い・歴史</a>
+      <a href="/blog" class="nav-item">ブログ・だより</a>
+    </nav>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button class="md:hidden flex flex-col justify-between w-6 h-[18px] bg-transparent border-none cursor-pointer z-[110]" id="mobile-toggle" aria-label="メニューを開閉する">
+      <span class="bar block w-full h-0.5 bg-main rounded transition-all duration-300"></span>
+      <span class="bar block w-full h-0.5 bg-main rounded transition-all duration-300"></span>
+      <span class="bar block w-full h-0.5 bg-main rounded transition-all duration-300"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Overlay Menu -->
+  <div class="fixed top-0 right-[-100%] w-full h-screen bg-base z-[95] flex items-center justify-center transition-[right] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" id="mobile-menu">
+    <!-- Washi texture background layer -->
+    <div class="absolute inset-0 bg-[url('/images/washi_background.png')] bg-repeat opacity-100 pointer-events-none"></div>
+    <nav class="relative z-10 flex flex-col items-center gap-9">
+      <a href="/#Top" class="mobile-nav-item">ホーム</a>
+      <a href="/#Message" class="mobile-nav-item">想い・歴史</a>
+      <a href="/blog" class="mobile-nav-item">ブログ・だより</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Header scroll states */
+  :global(header.scrolled) {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    background-color: rgba(251, 249, 245, 0.95) !important;
+  }
+
+  /* Custom nav hover border effects (easier to maintain in standard CSS) */
+  .nav-item {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-ink);
+    position: relative;
+    padding: 6px 0;
+    transition: var(--transition-smooth);
+  }
+  .nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: var(--transition-smooth);
+  }
+  .nav-item:hover {
+    color: var(--color-accent);
+  }
+  .nav-item:hover::after {
+    width: 100%;
+  }
+
+  /* Hamburger toggle animation states */
+  :global(#mobile-toggle.active) span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    background-color: var(--color-accent) !important;
+  }
+  :global(#mobile-toggle.active) span:nth-child(2) {
+    opacity: 0;
+  }
+  :global(#mobile-toggle.active) span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    background-color: var(--color-accent) !important;
+  }
+
+  /* Overlay active states */
+  :global(#mobile-menu.active) {
+    right: 0 !important;
+  }
+
+  .mobile-nav-item {
+    font-family: var(--font-mincho);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-main);
+    transition: var(--transition-smooth);
+  }
+  .mobile-nav-item:hover {
+    color: var(--color-accent);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-item');
+
+  // Add shadow class on scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile menu toggle logic
+  function toggleMobileMenu() {
+    toggleBtn?.classList.toggle('active');
+    mobileMenu?.classList.toggle('active');
+    
+    if (mobileMenu?.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+
+  toggleBtn?.addEventListener('click', toggleMobileMenu);
+
+  // Close menu when a link is clicked
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      toggleBtn?.classList.remove('active');
+      mobileMenu?.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

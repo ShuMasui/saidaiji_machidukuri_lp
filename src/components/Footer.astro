@@ -1,0 +1,40 @@
+---
+// Scoped footer component refactored with Tailwind CSS v4
+---
+
+<footer class="bg-main text-base py-16 border-t-3 border-sub font-sans">
+  <div class="container grid grid-cols-1 lg:grid-cols-[2fr_1fr_2fr] items-center gap-10 lg:gap-8">
+    
+    <!-- Left Column: Logo and description -->
+    <div class="flex flex-col gap-4 items-center lg:items-start text-center lg:text-left">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-accent text-base font-mincho font-bold text-xl rounded">西</span>
+        <span class="font-mincho font-bold text-lg leading-tight tracking-wide">西大寺北地域<br/>まちづくり協議会</span>
+      </div>
+      <p class="text-xs opacity-80 max-w-[380px] leading-relaxed">
+        奈良市西大寺北地域の伝統を守り、住民とともに温かい未来を創り出す活動を行っています。
+      </p>
+    </div>
+    
+    <!-- Center Column: Copyright -->
+    <div class="text-center">
+      <p class="text-xs opacity-75 whitespace-nowrap">© 2026 西大寺北地域まちづくり協議会</p>
+    </div>
+    
+    <!-- Right Column: Social Links -->
+    <div class="flex justify-center lg:justify-end">
+      <div class="flex gap-6 items-center">
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center h-10 px-5 border border-base/30 rounded-full text-base transition-all duration-300 hover:bg-base hover:text-main hover:border-base hover:-translate-y-0.5">
+          <span class="font-rampart text-xl tracking-wider leading-none">X</span>
+        </a>
+        <a href="https://note.com/sdj_mcdkr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center h-10 px-5 border border-base/30 rounded-full text-base transition-all duration-300 hover:bg-base hover:text-main hover:border-base hover:-translate-y-0.5">
+          <span class="font-rampart text-xl tracking-wider leading-none">Note</span>
+        </a>
+        <a href="https://www.city.nara.lg.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center h-10 px-5 border border-base/30 rounded-full text-base transition-all duration-300 hover:bg-base hover:text-main hover:border-base hover:-translate-y-0.5">
+          <span class="font-mincho font-bold text-sm">奈良市</span>
+        </a>
+      </div>
+    </div>
+    
+  </div>
+</footer>

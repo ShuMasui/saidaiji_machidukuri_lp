@@ -1,11 +1,110 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import BlogCard from '../components/BlogCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// ブログ一覧の取得とソート（新しい順）
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const recentPosts = sortedPosts.slice(0, 3);
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="西大寺北地域まちづくり協議会 | 公式サイト">
+  <!-- ヒーローセクション -->
+  <section id="Top" class="relative h-[calc(100vh-65px)] min-h-[500px] md:min-h-[550px] bg-[url('/images/saidaiji_temple.png')] bg-cover bg-center md:bg-fixed flex items-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-main/75 via-main/35 to-base/10 z-[1]"></div>
+    <div class="container relative z-10 flex items-center w-full">
+      <div class="max-w-[750px] text-base font-mincho drop-shadow-[0_4px_15px_rgba(0,0,0,0.4)] flex flex-col gap-5">
+        <h1 class="text-[2.2rem] md:text-[3.2rem] font-bold leading-tight tracking-wider">
+          <span class="block">遷都1300年の歴史を、</span>
+          <span class="block text-sub mt-2 md:mt-3">ここ西大寺から</span>
+        </h1>
+        <p class="font-sans text-[1rem] md:text-[1.25rem] tracking-widest opacity-90 mt-2 md:mt-3">
+          奈良の伝統が息づく街で、明日をつむぐまちづくり
+        </p>
+        
+        <!-- Scroll indicator -->
+        <div class="mt-12 flex flex-col items-start gap-2 opacity-80">
+          <span class="font-sans text-[0.8rem] tracking-widest uppercase">スクロールして探索</span>
+          <div class="w-[2px] h-10 bg-sub relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-accent animate-scroll-arrow-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 想い・メッセージセクション -->
+  <section id="Message" class="py-16 md:py-28 relative z-10">
+    <div class="container">
+      <div class="bg-cream bg-[url('/images/washi_background.png')] bg-repeat border border-sub p-6 md:p-10 lg:p-14 rounded-xl shadow-[0_10px_40px_rgba(197,160,89,0.08)] max-w-[960px] mx-auto text-center">
+        <div class="border double border-sub/50 p-6 md:p-10 rounded-lg">
+          <span class="inline-block text-xs font-bold text-accent border border-accent px-4 py-1 rounded-full mb-6 tracking-widest">私たちの想い</span>
+          <h2 class="font-mincho text-[1.8rem] md:text-[2.4rem] font-bold text-main mb-5">時をめぐる、西大寺の旅へ。</h2>
+          
+          <div class="flex items-center justify-center mx-auto my-5 w-[150px] h-[1px] bg-sub relative">
+            <span class="w-1.5 h-1.5 bg-accent rounded-full absolute"></span>
+          </div>
+          
+          <p class="font-mincho text-[1.15rem] md:text-[1.5rem] font-bold text-text-ink leading-relaxed mb-6">
+            巨大な茶碗で知られる「大茶盛式」や国宝の美。<br class="hidden md:block"/>
+            五感で感じる奈良のルーツがここにあります。
+          </p>
+          <p class="font-sans text-[0.95rem] text-text-muted leading-relaxed max-w-[700px] mx-auto text-left">
+            西大寺北地域まちづくり協議会は、1300年を超える深い歴史と文化が刻まれたこの地で、地域住民のつながりを深め、安全で活力にあふれた暮らしやすい地域社会を実現するために活動しています。伝統行事の継承から新たな交流の創出まで、みんなで創る温かいまちを目指します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ブログセクション -->
+  <section id="Blog" class="py-16 md:py-24 bg-cream/20 border-t border-sub/15">
+    <div class="container">
+      <div class="text-center mb-12 md:mb-16">
+        <h2 class="font-mincho text-[2.2rem] font-bold text-main mb-3">活動だより・お知らせ</h2>
+        <p class="text-sm text-text-muted tracking-wider">日々の活動レポートや地域ニュースをお届けします</p>
+        <div class="w-15 h-[3px] bg-accent mx-auto mt-5 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {recentPosts.map((post) => (
+          <div>
+            <BlogCard post={post} />
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 md:mt-16 flex justify-center">
+        <a href="/blog" class="group inline-flex items-center gap-3 bg-sub text-base font-mincho font-bold text-[1.05rem] px-10 py-4 rounded-full shadow-[0_4px_15px_rgba(197,160,89,0.3)] transition-all duration-300 hover:bg-accent hover:shadow-[0_6px_20px_rgba(209,59,46,0.4)] hover:-translate-y-0.5">
+          <span>すべての記事を見る</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  /* Custom double border styles since tailwind border-double can sometimes be thick */
+  .double {
+    border-style: double;
+  }
+
+  /* Custom keyframe animation for the scroll line */
+  .animate-scroll-arrow-line {
+    animation: scroll-anim 2s infinite ease-in-out;
+  }
+
+  @keyframes scroll-anim {
+    0% {
+      transform: translateY(-100%);
+    }
+    80%, 100% {
+      transform: translateY(100%);
+    }
+  }
+</style>
