@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saidaiji-machidukuri.com/sitemap-index.xml
