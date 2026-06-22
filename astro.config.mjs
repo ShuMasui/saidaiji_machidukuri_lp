@@ -6,11 +6,11 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://saidaiji-machidukuri.com',
   vite: {
     plugins: [tailwindcss()],
   },
 
-  site: 'https://saidaiji-machidukuri.com/',
   integrations: [
     sitemap(),
   ]

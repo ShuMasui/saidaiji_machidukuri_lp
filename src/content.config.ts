@@ -10,7 +10,9 @@ const blog = defineCollection({
     description: z.string().optional(),
     image: z.string().optional(),
     externalUrl: z.string().optional(), // For external Note.com articles
+    tags: z.array(z.string()).default([]),
   }),
 });
 
 export const collections = { blog };
+

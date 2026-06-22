@@ -2,15 +2,27 @@
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogType?: string;
+  jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
 const { 
   title = "西大寺北地域まちづくり協議会", 
-  description = "奈良市西大寺北地域の伝統と歴史を未来へつなぐ、まちづくり協議会の公式ホームページです。活動報告や地域ブログをお届けします。" 
+  description = "奈良市西大寺北地域の伝統と歴史を未来へつなぐ、まちづくり協議会の公式ホームページです。活動報告や地域ブログをお届けします。",
+  ogImage = "/images/saidaiji_temple.png",
+  ogType = "website",
+  jsonLd
 } = Astro.props;
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+// SEO URL resolves
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const resolvedOgImage = ogImage.startsWith('http') 
+  ? ogImage 
+  : new URL(ogImage, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -21,14 +33,31 @@ import Footer from '../components/Footer.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
     
     <!-- Open Graph / Meta tags -->
-    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="西大寺北地域まちづくり協議会" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/saidaiji_temple.png" />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:locale" content="ja_JP" />
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- JSON-LD Structured Data -->
+    {jsonLd && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    )}
+
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

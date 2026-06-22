@@ -2,16 +2,42 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import BlogCard from '../components/BlogCard.astro';
+import { Image } from 'astro:assets';
+
+// 画像をインポートします
+import saidaijiImg from '../assets/saidaiji.jpg'
 
 // ブログ一覧の取得とソート（新しい順）
 const allPosts = await getCollection('blog');
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const recentPosts = sortedPosts.slice(0, 3);
+
+// JSON-LD Structured Data
+const siteUrl = Astro.site ? Astro.site.toString() : 'https://saidaiji-machidukuri.com/';
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "西大寺北地域まちづくり協議会",
+  "url": siteUrl
+};
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "西大寺北地域まちづくり協議会",
+  "url": siteUrl,
+  "logo": new URL('/images/saidaiji_temple.png', siteUrl).toString(),
+  "description": "奈良市西大寺北地域の伝統と歴史を未来へつなぐ、まちづくり協議会の公式ホームページです。活動報告や地域ブログをお届けします。"
+};
 ---
 
-<Layout title="西大寺北地域まちづくり協議会 | 公式サイト">
+<Layout title="西大寺北地域まちづくり協議会 | 公式サイト" jsonLd={[websiteJsonLd, orgJsonLd]}>
+
   <!-- ヒーローセクション -->
-  <section id="Top" class="relative h-[calc(100vh-65px)] min-h-[500px] md:min-h-[550px] bg-[url('/images/saidaiji_temple.png')] bg-cover bg-center md:bg-fixed flex items-center overflow-hidden">
+  <section id="Top" class="relative h-[calc(100vh-65px)] min-h-[500px] md:min-h-[550px] md:bg-fixed flex items-center overflow-hidden">
+    <div class="absolute inset-0 w-full h-full">
+      <Image src={saidaijiImg} alt="西大寺の風景" class="w-full h-full object-cover" />
+    </div>
     <div class="absolute inset-0 bg-gradient-to-br from-main/75 via-main/35 to-base/10 z-[1]"></div>
     <div class="container relative z-10 flex items-center w-full">
       <div class="max-w-[750px] text-base font-mincho drop-shadow-[0_4px_15px_rgba(0,0,0,0.4)] flex flex-col gap-5">

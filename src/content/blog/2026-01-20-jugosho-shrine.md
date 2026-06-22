@@ -4,6 +4,7 @@ pubDate: "2026-01-20"
 image: "https://assets.st-note.com/production/uploads/images/276691668/rectangle_large_type_2_cf362c34a6d0100eddccf1c7c59c5dc9.jpeg?width=2000&height=2000"
 externalUrl: "https://note.com/sdj_mcdkr/n/n8933c34fb864"
 description: "十五所神社にて行われた絵馬奉納奉告祭の様子です。ご参加いただきありがとうございました！開催レポートをNoteでアップロードしています！"
+tags: ["神社", "伝統行事", "活動報告"]
 ---
 
 十五所神社にて絵馬奉納奉告祭が執り行われました。

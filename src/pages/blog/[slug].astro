@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, blogEntries } = Astro.props;
-const { title, pubDate, image, description } = entry.data;
+const { title, pubDate, image, description, tags = [] } = entry.data;
 
 // Markdown本文のレンダリング
 const { Content } = await render(entry);
@@ -25,6 +25,65 @@ const formatDate = (date: Date) => {
   return `${y}年${m}月${d}日`;
 };
 
+// JSON-LD Structured Data
+const siteUrl = Astro.site ? Astro.site.toString() : 'https://saidaiji-machidukuri.com/';
+const postUrl = new URL(Astro.url.pathname, Astro.site || 'https://saidaiji-machidukuri.com/').toString();
+const resolvedImage = image 
+  ? (image.startsWith('http') ? image : new URL(image, Astro.site || 'https://saidaiji-machidukuri.com/').toString())
+  : new URL('/images/saidaiji_temple.png', Astro.site || 'https://saidaiji-machidukuri.com/').toString();
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description || title,
+  "image": resolvedImage,
+  "datePublished": pubDate.toISOString(),
+  "author": {
+    "@type": "Organization",
+    "name": "西大寺北地域まちづくり協議会",
+    "url": siteUrl
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "西大寺北地域まちづくり協議会",
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL('/favicon.svg', Astro.site || 'https://saidaiji-machidukuri.com/').toString()
+    }
+  },
+  "keywords": tags.length > 0 ? tags.join(', ') : undefined,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": postUrl
+  }
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": siteUrl
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ・活動だより",
+      "item": new URL('/blog', Astro.site || 'https://saidaiji-machidukuri.com/').toString()
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": title,
+      "item": postUrl
+    }
+  ]
+};
+
 // 前後の記事を取得
 const sortedPosts = blogEntries.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const currentIndex = sortedPosts.findIndex(post => post.id === entry.id);
@@ -32,7 +91,13 @@ const nextPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
 const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
 ---
 
-<Layout title={`${title} | 西大寺北地域まちづくり協議会`} description={description}>
+<Layout 
+  title={`${title} | 西大寺北地域まちづくり協議会`} 
+  description={description}
+  ogImage={image}
+  ogType="article"
+  jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+>
   <article class="pb-24">
     <!-- パンくずリスト -->
     <div class="border-b border-sub/15 py-4 bg-cream/10">
@@ -50,7 +115,16 @@ const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentInde
     <!-- 記事ヘッダー -->
     <header class="py-10 md:py-16 text-center font-mincho">
       <div class="container max-w-[800px]">
-        <time datetime={pubDate.toISOString()} class="text-sm font-bold text-sub mb-4 block tracking-widest">{formatDate(pubDate)}</time>
+        <time datetime={pubDate.toISOString()} class="text-sm font-bold text-sub mb-2 block tracking-widest">{formatDate(pubDate)}</time>
+        {tags && tags.length > 0 && (
+          <div class="flex flex-wrap justify-center gap-2 mb-6">
+            {tags.map((tag: string) => (
+              <span class="inline-block bg-cream/60 border border-sub/30 text-text-muted text-xs font-sans px-3 py-1 rounded-full">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
         <h1 class="text-[1.8rem] md:text-[2.5rem] font-bold leading-snug text-main mb-6 tracking-wide">{title}</h1>
         {description && (
           <p class="font-sans text-[0.95rem] md:text-[1.05rem] text-text-muted leading-relaxed max-w-[680px] mx-auto">{description}</p>
@@ -62,8 +136,8 @@ const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentInde
     <!-- アイキャッチ画像 -->
     {image && (
       <div class="container max-w-[800px]">
-        <div class="aspect-video rounded-lg md:rounded-xl overflow-hidden shadow-sm border border-sub/20 mb-8 md:mb-12">
-          <img src={image} alt={title} class="w-full h-full object-cover" />
+        <div class="rounded-lg md:rounded-xl overflow-hidden shadow-sm border border-sub/20 mb-8 md:mb-12">
+          <img src={image} alt={title} class="w-full h-full object-cover aspect-video" />
         </div>
       </div>
     )}
