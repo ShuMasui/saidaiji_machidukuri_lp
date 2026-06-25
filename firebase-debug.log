@@ -1,0 +1,154 @@
+[debug] [2026-06-25T01:33:44.675Z] ----------------------------------------------------------------------
+[debug] [2026-06-25T01:33:44.680Z] Command:       /opt/homebrew/Cellar/node@22/22.23.0/bin/node /opt/homebrew/bin/firebase login
+[debug] [2026-06-25T01:33:44.680Z] CLI Version:   15.18.0
+[debug] [2026-06-25T01:33:44.680Z] Platform:      darwin
+[debug] [2026-06-25T01:33:44.681Z] Node Version:  v22.23.0
+[debug] [2026-06-25T01:33:44.681Z] Time:          Thu Jun 25 2026 10:33:44 GMT+0900 (Japan Standard Time)
+[debug] [2026-06-25T01:33:44.681Z] ----------------------------------------------------------------------
+[debug] 
+[info] i  The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data 
+[info] 
+[info] i  Firebase optionally collects CLI and Emulator Suite usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://accounts.google.com/o/oauth2/auth?client_id=563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com&scope=email%20openid%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloudplatformprojects.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Ffirebase%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&response_type=code&state=907547385&redirect_uri=http%3A%2F%2Flocalhost%3A9005
+[info] 
+[info] Waiting for authentication...
+[debug] [2026-06-25T01:34:39.909Z] >>> [apiv2][query] POST https://accounts.google.com/o/oauth2/token [none]
+[debug] [2026-06-25T01:34:39.909Z] >>> [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:34:51.323Z] *** [apiv2] error from fetch(https://accounts.google.com/o/oauth2/token, {"headers":{},"method":"POST","body":{"_overheadLength":543,"_valueLength":208,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------ef925a893dc1a01ecc636c79","_events":{},"_eventsCount":1}}): FetchError: request to https://accounts.google.com/o/oauth2/token failed, reason: Client network socket disconnected before secure TLS connection was established
+[debug] [2026-06-25T01:34:51.324Z] Token Fetch Error: FirebaseError: Failed to make request to https://accounts.google.com/o/oauth2/token
+    at RetryOperation._fn (/opt/homebrew/lib/node_modules/firebase-tools/lib/apiv2.js:282:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-06-25T01:34:51.339Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2026-06-25T01:34:51.340Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"c37457e0-a3cf-4f86-98ce-7b9a6fa752a1"}
+[debug] [2026-06-25T01:40:56.895Z] ----------------------------------------------------------------------
+[debug] [2026-06-25T01:40:56.896Z] Command:       /opt/homebrew/Cellar/node@22/22.23.0/bin/node /opt/homebrew/bin/firebase login
+[debug] [2026-06-25T01:40:56.896Z] CLI Version:   15.22.2
+[debug] [2026-06-25T01:40:56.896Z] Platform:      darwin
+[debug] [2026-06-25T01:40:56.896Z] Node Version:  v22.23.0
+[debug] [2026-06-25T01:40:56.897Z] Detected Agent: unknown
+[debug] [2026-06-25T01:40:56.897Z] Time:          Thu Jun 25 2026 10:40:56 GMT+0900 (Japan Standard Time)
+[debug] [2026-06-25T01:40:56.897Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-25T01:40:56.897Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] i  The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data 
+[info] 
+[info] i  Firebase optionally collects CLI and Emulator Suite usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you. 
+[debug] [2026-06-25T01:40:58.561Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-06-25T01:40:58.561Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://accounts.google.com/o/oauth2/auth?client_id=563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com&scope=email%20openid%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloudplatformprojects.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Ffirebase%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&response_type=code&state=768519094&redirect_uri=http%3A%2F%2Flocalhost%3A9005
+[info] 
+[info] Waiting for authentication...
+[debug] [2026-06-25T01:41:10.709Z] >>> [apiv2][query] POST https://accounts.google.com/o/oauth2/token [none]
+[debug] [2026-06-25T01:41:10.709Z] >>> [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:41:11.722Z] *** [apiv2] retrying https://accounts.google.com/o/oauth2/token without keep-alive after a premature close error
+[debug] [2026-06-25T01:41:12.722Z] *** [apiv2] Attempting the request again. Attempt number 2
+[debug] [2026-06-25T01:41:12.723Z] >>> [apiv2][query] POST https://accounts.google.com/o/oauth2/token [none]
+[debug] [2026-06-25T01:41:12.723Z] >>> [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:41:14.795Z] <<< [apiv2][status] POST https://accounts.google.com/o/oauth2/token 400
+[debug] [2026-06-25T01:41:14.795Z] <<< [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:41:14.797Z] Token Fetch Error: FirebaseError: Request to https://accounts.google.com/o/oauth2/token had HTTP Error: 400, invalid_grant
+    at responseToError (/opt/homebrew/lib/node_modules/firebase-tools/lib/responseToError.js:53:12)
+    at RetryOperation._fn (/opt/homebrew/lib/node_modules/firebase-tools/lib/apiv2.js:380:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-06-25T01:41:14.802Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2026-06-25T01:41:14.802Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"d22edb00-c900-4c80-a41e-c8d10c11ff4f"}
+[debug] [2026-06-25T01:41:17.300Z] <<< [apiv2][status] POST https://auth.firebase.tools/attest 200
+[debug] [2026-06-25T01:41:17.300Z] <<< [apiv2][body] POST https://auth.firebase.tools/attest {"token":"a-ES-trcbCShc12_4Cai04FsIF0T9PtdPbqCcvTmMA8"}
+[info] 
+[info] To sign in to the Firebase CLI:
+[info] 
+[info] 1. Take note of your session ID:
+[info] 
+[info]    D22ED
+[info] 
+[info] 2. Visit the URL below on any device and follow the instructions to get your code:
+[info] 
+[info]    https://auth.firebase.tools/login?code_challenge=nyrRqf6IPZ1GCdtUnDWKuj9EjBkctIdfOHkguupO_rk&session=d22edb00-c900-4c80-a41e-c8d10c11ff4f&attest=a-ES-trcbCShc12_4Cai04FsIF0T9PtdPbqCcvTmMA8
+[info] 
+[info] 3. Paste or enter the authorization code below once you have it:
+[info] 
+[debug] [2026-06-25T01:42:42.137Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (/opt/homebrew/lib/node_modules/firebase-tools/node_modules/@inquirer/core/dist/commonjs/lib/create-prompt.js:101:37)
+    at Interface.emit (node:events:519:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1144:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:271:20)
+    at ReadStream.emit (node:events:531:35)
+    at emitKeys (node:internal/readline/utils:370:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-06-25T01:42:43.756Z] ----------------------------------------------------------------------
+[debug] [2026-06-25T01:42:43.758Z] Command:       /opt/homebrew/Cellar/node@22/22.23.0/bin/node /opt/homebrew/bin/firebase login
+[debug] [2026-06-25T01:42:43.758Z] CLI Version:   15.22.2
+[debug] [2026-06-25T01:42:43.758Z] Platform:      darwin
+[debug] [2026-06-25T01:42:43.758Z] Node Version:  v22.23.0
+[debug] [2026-06-25T01:42:43.758Z] Detected Agent: unknown
+[debug] [2026-06-25T01:42:43.758Z] Time:          Thu Jun 25 2026 10:42:43 GMT+0900 (Japan Standard Time)
+[debug] [2026-06-25T01:42:43.758Z] ----------------------------------------------------------------------
+[debug] 
+[info] i  The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data 
+[info] 
+[info] i  Firebase optionally collects CLI and Emulator Suite usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://accounts.google.com/o/oauth2/auth?client_id=563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com&scope=email%20openid%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloudplatformprojects.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Ffirebase%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&response_type=code&state=286371211&redirect_uri=http%3A%2F%2Flocalhost%3A9005
+[info] 
+[info] Waiting for authentication...
+[debug] [2026-06-25T01:42:55.461Z] >>> [apiv2][query] POST https://accounts.google.com/o/oauth2/token [none]
+[debug] [2026-06-25T01:42:55.461Z] >>> [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:42:56.873Z] *** [apiv2] retrying https://accounts.google.com/o/oauth2/token without keep-alive after a premature close error
+[debug] [2026-06-25T01:42:57.874Z] *** [apiv2] Attempting the request again. Attempt number 2
+[debug] [2026-06-25T01:42:57.874Z] >>> [apiv2][query] POST https://accounts.google.com/o/oauth2/token [none]
+[debug] [2026-06-25T01:42:57.874Z] >>> [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:42:58.902Z] <<< [apiv2][status] POST https://accounts.google.com/o/oauth2/token 400
+[debug] [2026-06-25T01:42:58.902Z] <<< [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-06-25T01:42:58.903Z] Token Fetch Error: FirebaseError: Request to https://accounts.google.com/o/oauth2/token had HTTP Error: 400, invalid_grant
+    at responseToError (/opt/homebrew/lib/node_modules/firebase-tools/lib/responseToError.js:53:12)
+    at RetryOperation._fn (/opt/homebrew/lib/node_modules/firebase-tools/lib/apiv2.js:380:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-06-25T01:42:58.908Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2026-06-25T01:42:58.908Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"fab8c25c-f96c-45b3-8dce-8d13932d7c65"}
+[debug] [2026-06-25T01:43:00.765Z] <<< [apiv2][status] POST https://auth.firebase.tools/attest 200
+[debug] [2026-06-25T01:43:00.766Z] <<< [apiv2][body] POST https://auth.firebase.tools/attest {"token":"VVWUYkey8XxhBU_sCAvLIsQD5J7TBBW7R1KGjNmAP2I"}
+[info] 
+[info] To sign in to the Firebase CLI:
+[info] 
+[info] 1. Take note of your session ID:
+[info] 
+[info]    FAB8C
+[info] 
+[info] 2. Visit the URL below on any device and follow the instructions to get your code:
+[info] 
+[info]    https://auth.firebase.tools/login?code_challenge=1mVerK5loBxHzUitNnMP9xyNLBVP8wKcrpqtJ3Dnjj8&session=fab8c25c-f96c-45b3-8dce-8d13932d7c65&attest=VVWUYkey8XxhBU_sCAvLIsQD5J7TBBW7R1KGjNmAP2I
+[info] 
+[info] 3. Paste or enter the authorization code below once you have it:
+[info] 
+[debug] [2026-06-25T01:45:23.209Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (/opt/homebrew/lib/node_modules/firebase-tools/node_modules/@inquirer/core/dist/commonjs/lib/create-prompt.js:101:37)
+    at Interface.emit (node:events:519:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1144:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:271:20)
+    at ReadStream.emit (node:events:531:35)
+    at emitKeys (node:internal/readline/utils:370:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+[error] 
+[error] Error: An unexpected error has occurred.

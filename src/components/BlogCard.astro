@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -22,8 +23,18 @@ const isExternal = !!externalUrl;
 
 <article class="blog-card group flex flex-col h-full bg-base border border-sub/20 rounded-lg overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[0_4px_12px_rgba(0,0,0,0.02)] hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(197,160,89,0.12)] hover:border-sub">
   <!-- Card image header -->
-  <div class="relative overflow-hidden bg-cream">
-    <img src={image || "/images/saidaiji_temple.png"} alt={title} loading="lazy" class="w-full h-full aspect-video object-cover transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+  <div class="relative aspect-video overflow-hidden bg-cream flex items-center justify-center">
+    {image ? (
+      typeof image === 'string' ? (
+        <img src={image} alt={title} loading="lazy" class="w-full h-full object-cover transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+      ) : (
+        <Image src={image} alt={title} class="w-full h-full object-cover transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+      )
+    ) : (
+      <div class="w-16 h-16 flex items-center justify-center bg-base rounded-full shadow-inner border border-sub/10">
+        <img src="/favicon.ico" alt={title} loading="lazy" class="w-10 h-10 object-contain transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
+      </div>
+    )}
     {isExternal && (
       <span class="absolute top-3 right-3 bg-accent text-base font-rampart text-[0.75rem] font-bold px-2.5 py-0.5 rounded-full tracking-wider shadow-md z-10">Note</span>
     )}

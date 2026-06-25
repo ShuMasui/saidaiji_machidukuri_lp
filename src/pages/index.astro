@@ -5,7 +5,7 @@ import BlogCard from '../components/BlogCard.astro';
 import { Image } from 'astro:assets';
 
 // 画像をインポートします
-import saidaijiImg from '../assets/saidaiji.jpg'
+import saidaijiImg from '../assets/saidaiji.png'
 
 // ブログ一覧の取得とソート（新しい順）
 const allPosts = await getCollection('blog');
@@ -26,7 +26,7 @@ const orgJsonLd = {
   "@type": "Organization",
   "name": "西大寺北地域まちづくり協議会",
   "url": siteUrl,
-  "logo": new URL('/images/saidaiji_temple.png', siteUrl).toString(),
+  "logo": new URL('/favicon.ico', siteUrl).toString(),
   "description": "奈良市西大寺北地域の伝統と歴史を未来へつなぐ、まちづくり協議会の公式ホームページです。活動報告や地域ブログをお届けします。"
 };
 ---

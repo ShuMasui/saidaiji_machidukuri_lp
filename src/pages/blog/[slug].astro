@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 
 // スタティックパスの生成
@@ -29,8 +30,10 @@ const formatDate = (date: Date) => {
 const siteUrl = Astro.site ? Astro.site.toString() : 'https://saidaiji-machidukuri.com/';
 const postUrl = new URL(Astro.url.pathname, Astro.site || 'https://saidaiji-machidukuri.com/').toString();
 const resolvedImage = image 
-  ? (image.startsWith('http') ? image : new URL(image, Astro.site || 'https://saidaiji-machidukuri.com/').toString())
-  : new URL('/images/saidaiji_temple.png', Astro.site || 'https://saidaiji-machidukuri.com/').toString();
+  ? (typeof image === 'string'
+      ? (image.startsWith('http') ? image : new URL(image, Astro.site || 'https://saidaiji-machidukuri.com/').toString())
+      : new URL(image.src, Astro.site || 'https://saidaiji-machidukuri.com/').toString())
+  : new URL('/favicon.ico', Astro.site || 'https://saidaiji-machidukuri.com/').toString();
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -137,7 +140,11 @@ const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentInde
     {image && (
       <div class="container max-w-[800px]">
         <div class="rounded-lg md:rounded-xl overflow-hidden shadow-sm border border-sub/20 mb-8 md:mb-12">
-          <img src={image} alt={title} class="w-full h-full object-cover aspect-video" />
+          {typeof image === 'string' ? (
+            <img src={image} alt={title} class="w-full h-full object-cover aspect-video" />
+          ) : (
+            <Image src={image} alt={title} class="w-full h-full object-cover aspect-video" />
+          )}
         </div>
       </div>
     )}

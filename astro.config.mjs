@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
 
+import mdx from '@astrojs/mdx'
+
+import react from '@astrojs/react';
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://saidaiji-machidukuri.com',
@@ -11,7 +15,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  integrations: [
-    sitemap(),
-  ]
+  integrations: [sitemap(), mdx(), react()]
 });

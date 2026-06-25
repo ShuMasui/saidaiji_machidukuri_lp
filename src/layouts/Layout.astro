@@ -1,8 +1,12 @@
 ---
+import { getImage } from 'astro:assets';
+import saidaijiImg from '../assets/saidaiji.png';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   title?: string;
   description?: string;
-  ogImage?: string;
+  ogImage?: string | ImageMetadata;
   ogType?: string;
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
@@ -10,7 +14,7 @@ interface Props {
 const { 
   title = "西大寺北地域まちづくり協議会", 
   description = "奈良市西大寺北地域の伝統と歴史を未来へつなぐ、まちづくり協議会の公式ホームページです。活動報告や地域ブログをお届けします。",
-  ogImage = "/images/saidaiji_temple.png",
+  ogImage = "/favicon.png",
   ogType = "website",
   jsonLd
 } = Astro.props;
@@ -19,10 +23,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 // SEO URL resolves
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const resolvedOgImage = ogImage.startsWith('http') 
+const siteUrl = Astro.site || Astro.url.origin;
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+
+const ogImagePath = typeof ogImage === 'string' 
   ? ogImage 
-  : new URL(ogImage, Astro.site).toString();
+  : ogImage?.src || "/favicon.ico";
+
+const resolvedOgImage = ogImagePath.startsWith('http') 
+  ? ogImagePath 
+  : new URL(ogImagePath, siteUrl).toString();
 ---
 
 <!doctype html>
