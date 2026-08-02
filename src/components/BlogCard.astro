@@ -17,8 +17,7 @@ const formatDate = (date: Date) => {
   return `${y}/${m}/${d}`;
 };
 
-const linkUrl = externalUrl || `/blog/${post.id}`;
-const isExternal = !!externalUrl;
+const linkUrl = `/blog/${post.id}`;
 ---
 
 <article class="blog-card group flex flex-col h-full bg-base border border-sub/20 rounded-lg overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[0_4px_12px_rgba(0,0,0,0.02)] hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(197,160,89,0.12)] hover:border-sub">
@@ -35,16 +34,13 @@ const isExternal = !!externalUrl;
         <img src="/favicon.ico" alt={title} loading="lazy" class="w-10 h-10 object-contain transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
       </div>
     )}
-    {isExternal && (
-      <span class="absolute top-3 right-3 bg-accent text-base font-rampart text-[0.75rem] font-bold px-2.5 py-0.5 rounded-full tracking-wider shadow-md z-10">Note</span>
-    )}
   </div>
   
   <!-- Card content -->
   <div class="p-6 flex flex-col flex-grow font-mincho">
     <time datetime={pubDate.toISOString()} class="text-[0.85rem] text-sub font-bold mb-2">{formatDate(pubDate)}</time>
     <h3 class="text-[1.2rem] font-bold leading-snug mb-3 text-main transition-colors duration-300 hover:text-accent">
-      <a href={linkUrl} target={isExternal ? "_blank" : "_self"} rel={isExternal ? "noopener noreferrer" : ""}>
+      <a href={linkUrl}>
         {title}
       </a>
     </h3>
@@ -52,8 +48,8 @@ const isExternal = !!externalUrl;
     
     <!-- Footer CTA -->
     <div class="mt-auto flex justify-end">
-      <a href={linkUrl} target={isExternal ? "_blank" : "_self"} rel={isExternal ? "noopener noreferrer" : ""} class="group/btn inline-flex items-center gap-2 text-[0.9rem] font-bold text-main border-b-1.5 border-sub pb-0.5 transition-colors duration-300 hover:text-accent hover:border-accent">
-        <span>{isExternal ? "外部記事へ" : "記事を読む"}</span>
+      <a href={linkUrl} class="group/btn inline-flex items-center gap-2 text-[0.9rem] font-bold text-main border-b-1.5 border-sub pb-0.5 transition-colors duration-300 hover:text-accent hover:border-accent">
+        <span>記事を読む</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover/btn:translate-x-1">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>

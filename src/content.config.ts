@@ -9,7 +9,6 @@ const blog = defineCollection({
     pubDate: z.coerce.date(), // Automatically parses ISO date strings
     description: z.string().optional(),
     image: image().or(z.string()).optional(),
-    externalUrl: z.string().optional(), // For external Note.com articles
     tags: z.array(z.string()).default([]),
   }),
 });
