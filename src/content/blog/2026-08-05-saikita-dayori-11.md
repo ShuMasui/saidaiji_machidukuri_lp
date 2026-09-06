@@ -33,4 +33,4 @@ tags: ["広報誌", "さいきただより", "西大寺北小学校", "西大寺
 
 ## さいきただよりの全文はこちらから
 
-[本文はこのリンクをクリック](https://firebasestorage.googleapis.com/v0/b/saidaijimachidukuri-lp-v2.firebasestorage.app/o/blog%2F2026-08-05-summer-festival%2Finfo.pdf?alt=media&token=bcb7dce7-cb06-41da-a93d-c3707258c373)
+[本文はこのリンクをクリック](https://firebasestorage.googleapis.com/v0/b/saidaijimachidukuri-lp-v2.firebasestorage.app/o/blog%2F2026-08-05-saikita-dayori-11%2F2026-08-05-saikita-dayori-11.pdf?alt=media&token=f0bc9b95-6210-4996-b7d4-b45667e6a6d5)
