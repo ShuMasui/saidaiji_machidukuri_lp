@@ -35,3 +35,6 @@ dataconnect-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# scratchpad
+.scratchpad
