@@ -86,9 +86,9 @@ backend-deploy:
 		--project=$(PROJECT_ID)
 
 web-deploy: web-build
-	firebase deploy --only hosting:web
+	firebase deploy --only hosting:web || true
 
 hp-deploy: hp-build
-	firebase deploy --only hosting:hp
+	firebase deploy --only hosting:hp || true
 
 deploy-to-prod: firestore-deploy backend-deploy web-deploy hp-deploy

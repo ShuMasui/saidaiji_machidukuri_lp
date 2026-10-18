@@ -8,7 +8,7 @@ info:
 servers:
   - url: https://saidaiji-machidukuri.com
     description: 本番環境（Firebase Hosting 経由）
-  - url: https://get-latest-article-q2eu64lfxq-an.a.run.app
+  - url: https://backend-functions-q2eu64lfxq-an.a.run.app
     description: Cloud Functions (2nd Gen / Cloud Run) 直接エンドポイント
 
 paths:
