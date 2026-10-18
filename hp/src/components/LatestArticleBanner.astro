@@ -1,0 +1,83 @@
+---
+// 最新記事バナーコンポーネント: Cloud Functions REST API から latestArticle の URL を取得し、存在する場合のみ表示します。
+const apiUrl = import.meta.env.PUBLIC_LATEST_ARTICLE_API_URL || "https://get-latest-article-q2eu64lfxq-an.a.run.app";
+---
+
+<div id="latest-article-banner" data-api-url={apiUrl} class="hidden bg-accent/80 backdrop-blur-sm text-base border-b border-sub/30 shadow-sm relative z-[90] overflow-hidden">
+  <div class="container flex items-center justify-center gap-3.5 text-base md:text-lg" style="margin-top: 20px; margin-bottom: 20px;">
+    <span class="inline-block bg-base text-accent font-mincho font-bold text-xs md:text-sm px-3 py-1 rounded-full shrink-0 tracking-wider shadow-xs">
+      最新のお知らせ
+    </span>
+    <a id="latest-article-link" href="#" class="banner-link font-bold min-w-0">
+      <div class="banner-link-inner flex items-center gap-2 truncate">
+        <span id="latest-article-text" class="truncate">最新の記事を読む</span>
+        <span aria-hidden="true" class="shrink-0">→</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<style>
+  .banner-link-inner {
+    position: relative;
+    padding-bottom: 3px;
+  }
+
+  .banner-link-inner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: currentColor;
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .banner-link:hover .banner-link-inner::after {
+    width: 100%;
+  }
+</style>
+
+<script>
+  async function loadLatestBanner() {
+    const banner = document.getElementById('latest-article-banner');
+    const link = document.getElementById('latest-article-link') as HTMLAnchorElement | null;
+    const text = document.getElementById('latest-article-text');
+    if (!banner || !link || !text) return;
+
+    const apiUrl = banner.dataset.apiUrl;
+    if (!apiUrl) return;
+
+    try {
+      const [res, articlesRes] = await Promise.all([
+        fetch(apiUrl),
+        fetch('/articles.json').catch(() => null),
+      ]);
+      if (!res.ok) return;
+
+      const data = await res.json();
+      if (!data || !data.url) return;
+
+      link.href = data.url;
+
+      if (data.title) {
+        text.textContent = data.title;
+      } else if (articlesRes && articlesRes.ok) {
+        const articles = await articlesRes.json();
+        const matched = Array.isArray(articles)
+          ? articles.find((a) => a.url === data.url || data.url.endsWith(a.url))
+          : null;
+        if (matched?.title) {
+          text.textContent = matched.title;
+        }
+      }
+
+      banner.classList.remove('hidden');
+    } catch {
+      // エラー時はバナーを非表示のままにする
+    }
+  }
+
+  loadLatestBanner();
+</script>

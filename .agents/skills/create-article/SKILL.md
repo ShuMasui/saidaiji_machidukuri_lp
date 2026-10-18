@@ -29,7 +29,7 @@ graph TD
 - 記事の識別子（slug）を決定します。
 - **命名規則:** `YYYY-MM-DD-英語小文字とハイフン`
   - *例:* `2026-09-06-fureaimatsuri-promotion`
-- Markdown ファイル名は `src/content/blog/<slug>.md` となります。
+- Markdown ファイル名は `hp/src/content/blog/<slug>.md` となります。
 
 ### ステップ 2: タイトルを決める
 - 記事のタイトル（Frontmatter の `title`）を決定します。
@@ -56,7 +56,7 @@ python3 .agents/skills/create-article/scripts/process_article_assets.py ~/Downlo
 
 このスクリプトは内部で以下を自動処理します：
 1. **全体スクショ（PNG）の自動生成:**
-   Python（`pypdfium2` / `Pillow`）を用いて、PDF の 1 ページ目から高精細な全体スクショを生成し、`src/assets/blog/<slug>/hero.png` に自動保存します。
+   Python（`pypdfium2` / `Pillow`）を用いて、PDF の 1 ページ目から高精細な全体スクショを生成し、`hp/src/assets/blog/<slug>/hero.png` に自動保存します。
 2. **Firebase Storage へのアップロード規則の遵守:**
    - アップロード先バケット: `gs://saidaijimachidukuri-lp-v2.firebasestorage.app/blog/<slug>/<slug>.pdf`
    - ダウンロードトークン（UUID）を自動付与してアップロード。
@@ -86,14 +86,14 @@ tags: ["ふれあい祭り", "イベント", "お知らせ"]
 ### ステップ 7: ビルドできるかのチェックを行う
 記事作成後、Astro のコンパイルエラーや画像パス切れがないかを検証します。
 ```bash
-npm run build
+cd hp && npm run build
 ```
 ターミナルに `Complete!` と表示され、エラーがないことを確認します。
 
 ### ステップ 8: `npm run dev` で見た目のチェックを行う
 開発サーバーを立ち上げ、ブラウザでレイアウトや画像の表示、リンクの動作を確認します。
 ```bash
-npm run dev
+cd hp && npm run dev
 ```
 ブラウザで `http://localhost:4321/blog/<slug>` を開き、以下のポイントを確認します：
 - アイキャッチ画像が綺麗に表示されているか
@@ -126,5 +126,5 @@ pip install pypdfium2 pillow
 ## 注意事項・ルール
 
 - **Firebase Storage の規則:** バケットは `saidaijimachidukuri-lp-v2.firebasestorage.app`、パスは `blog/<slug>/<slug>.pdf` を厳守してください。
-- **画像の配置:** アイキャッチ画像は `src/assets/blog/<slug>/hero.png` に配置することで、Astro の画像最適化パイプラインによって自動的に次世代フォーマット（WebP）に変換されます。
-- **デプロイ前チェック:** 必ず `npm run build` が成功することを確認してからコミット・プッシュを行ってください。
+- **画像の配置:** アイキャッチ画像は `hp/src/assets/blog/<slug>/hero.png` に配置することで、Astro の画像最適化パイプラインによって自動的に次世代フォーマット（WebP）に変換されます。
+- **デプロイ前チェック:** 必ず `cd hp && npm run build` が成功することを確認してからコミット・プッシュを行ってください。

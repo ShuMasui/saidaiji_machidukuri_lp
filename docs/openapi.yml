@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: 西大寺北地域まちづくり協議会 最新記事バナー API
+  description: |
+    公式HP（`hp/`）の最新記事バナー表示および管理画面（`web/`）の記事選択で使用されるAPI仕様書です。
+  version: 1.0.0
+
+servers:
+  - url: https://saidaiji-machidukuri.com
+    description: 本番環境（Firebase Hosting 経由）
+  - url: https://get-latest-article-q2eu64lfxq-an.a.run.app
+    description: Cloud Functions (2nd Gen / Cloud Run) 直接エンドポイント
+
+paths:
+  /api/latest-article:
+    get:
+      summary: 最新記事バナー情報の取得
+      description: |
+        Cloud Firestore の `settings/latestArticle` ドキュメントに保持されている最新記事の遷移先URLと表示タイトルを返します。
+        - ドキュメントが存在しない場合や、管理画面から「バナーを取り下げる」操作が行われた場合は `{"url": ""}` が返り、公式HP側のバナーは非表示になります。
+        - Cloud Functions 直接エンドポイント（`GET /`）でも同一のレスポンスを返します。
+      operationId: getLatestArticle
+      responses:
+        '200':
+          description: 取得成功
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: "*"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LatestArticleResponse'
+              examples:
+                published:
+                  summary: バナー公開中
+                  value:
+                    url: "/blog/2026-09-06-fureaimatsuri-promotion/"
+                    title: "【告知】2026年11月22日（日）「ふれあい祭り」開催決定！"
+                hidden:
+                  summary: バナー非表示（取り下げ状態）
+                  value:
+                    url: ""
+        '405':
+          description: 許可されていないHTTPメソッド（GET / OPTIONS 以外）
+        '500':
+          description: サーバー内部エラー（Firestore 接続エラー等）
+
+  /articles.json:
+    get:
+      summary: 公開済みブログ記事一覧の取得（静的JSON）
+      description: |
+        Astro（`hp/src/pages/articles.json.ts`）のビルド時に自動生成される、公開済み全記事のメタデータ一覧です。
+        管理画面（`web/`）のプルダウン選択およびバナータイトルの自動補完に使用されます。
+      operationId: getPublishedArticles
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArticleItem'
+
+components:
+  schemas:
+    LatestArticleResponse:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          description: バナーのリンク先URL。空文字（`""`）の場合はバナー非表示。
+          example: "/blog/2026-09-06-fureaimatsuri-promotion/"
+        title:
+          type: string
+          description: バナーに表示する記事タイトル（省略時は `/articles.json` から自動補完）。
+          example: "【告知】2026年11月22日（日）「ふれあい祭り」開催決定！"
+
+    ArticleItem:
+      type: object
+      required:
+        - slug
+        - title
+        - pubDate
+        - url
+      properties:
+        slug:
+          type: string
+          description: 記事の識別子（Markdownファイル名）
+          example: "2026-09-06-fureaimatsuri-promotion"
+        title:
+          type: string
+          description: 記事のタイトル
+          example: "【告知】2026年11月22日（日）「ふれあい祭り」開催決定！"
+        pubDate:
+          type: string
+          format: date
+          description: 公開日（YYYY-MM-DD）
+          example: "2026-08-06"
+        url:
+          type: string
+          description: 記事詳細ページのパス
+          example: "/blog/2026-09-06-fureaimatsuri-promotion"

@@ -23,37 +23,44 @@
 
 ---
 
-## 📁 ディレクトリ構造
+## 📁 ディレクトリ構造（モノレポ構成）
 
 ```text
 /
-├── public/                 # 静的アセット（画像、ファビコン等）
-│   └── images/             # 背景和紙テクスチャ、お寺のヘッダー画像等
-├── src/
-│   ├── assets/             # 最適化用ビルド内アセット
-│   ├── components/         # 再利用可能なUIコンポーネント (Header, Footer, BlogCard)
-│   ├── content/
-│   │   └── blog/           # ブログ記事のMarkdown（.md）データ
-│   ├── layouts/            # 共通ページテンプレート (Layout.astro)
-│   └── pages/              # ルーティング用ページ (トップ, アーカイブ, 記事詳細)
+├── hp/                     # 公式HP (Astro v6 + Tailwind v4)
+│   ├── public/             # 静的アセット（画像、ファビコン等）
+│   └── src/
+│       ├── assets/         # 最適化用ビルド内アセット
+│       ├── components/     # UIコンポーネント (Header, Footer, BlogCard, LatestArticleBanner)
+│       ├── content/blog/   # ブログ記事のMarkdown（.md）データ
+│       ├── layouts/        # 共通ページテンプレート (Layout.astro)
+│       └── pages/          # ルーティング用ページ & /articles.json エンドポイント
+├── web/                    # 最新記事バナー管理ツール (React + Vite SPA)
+├── backend/                # 最新記事取得 REST API (Go 1.23 Cloud Functions)
+├── docs/                   # 設計・運用ドキュメント
+├── firebase.json           # Firebase Hosting / Firestore / App Hosting 設定
+├── firestore.rules         # Firestore セキュリティルール
 ├── create-article.md       # 📝 ブログ記事の追加および本番公開マニュアル
 ├── CLAUDE.md               # 🛠 開発起動・ビルドコマンドの要約
-└── package.json            # プロジェクトの依存関係とコマンド定義
+└── package.json            # モノレポ一括ビルド・デプロイ定義
 ```
 
 ---
 
-## 🛠 開発用コマンド
+## 🛠 開発・デプロイ用コマンド
 
-すべてのコマンドはプロジェクトのルートディレクトリで実行してください。
+すべてのコマンドはプロジェクトのルートディレクトリで実行してください（詳細は `docs/02-monorepo-and-banner-setup.md` を参照）。
 
 | コマンド | アクション |
 | :--- | :--- |
-| `npm install` | 依存パッケージのインストール |
-| `npm run dev` | ローカル開発サーバーの起動（http://localhost:4321） |
-| `npm run build` | プロダクション用静的ファイルのビルド（`./dist/` に出力） |
-| `npm run preview` | ビルドした静的ファイルをローカルでプレビュー |
-| `npm run astro -- [cmd]`| Astro CLIコマンドの直接実行 |
+| `npm run dev:hp` | 公式HPローカル開発サーバーの起動（http://localhost:4321） |
+| `npm run dev:web` | 管理画面SPAローカル開発サーバーの起動（http://localhost:5173） |
+| `npm run dev:backend` | Go Functions ローカルサーバーの起動（http://localhost:8080） |
+| `npm run build` | `hp` / `web` / `backend` の一括ビルド検証 |
+| `npm run deploy:hp` | 公式HPのビルド＆デプロイ |
+| `npm run deploy:web` | 管理画面SPAのビルド＆デプロイ |
+| `npm run deploy:backend` | Go Cloud Functions のデプロイ |
+| `npm run deploy:firestore` | Firestore ルールのデプロイ |
 
 ---
 

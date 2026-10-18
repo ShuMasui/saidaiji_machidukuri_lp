@@ -33,7 +33,7 @@ def main():
 
     # プロジェクトルート: .agents/skills/create-article/scripts の 4 階層上
     project_root = SCRIPT_DIR.parent.parent.parent.parent
-    dest_image = project_root / "src" / "assets" / "blog" / slug / "hero.png"
+    dest_image = project_root / "hp" / "src" / "assets" / "blog" / slug / "hero.png"
     rel_image_path = f"../../assets/blog/{slug}/hero.png"
 
     print("==================================================")

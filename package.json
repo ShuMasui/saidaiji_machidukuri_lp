@@ -1,28 +1,21 @@
 {
-  "name": "saidaijimachidukuri_lp_v2",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "name": "saidaijimachidukuri-monorepo",
+  "private": true,
+  "workspaces": [
+    "hp",
+    "web"
+  ],
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
-  },
-  "dependencies": {
-    "@astrojs/mdx": "^6.0.3",
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.7.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "astro": "^6.4.2",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.3.0",
-    "tailwindcss": "^4.3.0"
+    "dev:hp": "npm --prefix hp run dev",
+    "build:hp": "npm --prefix hp run build",
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "dev:backend": "cd backend && go run ./cmd/main.go",
+    "build:backend": "cd backend && go build ./...",
+    "build": "npm run build:hp && npm run build:web && npm run build:backend",
+    "deploy:firestore": "firebase deploy --only firestore",
+    "deploy:hp": "npm run build:hp && firebase deploy --only hosting:hp",
+    "deploy:web": "npm run build:web && firebase deploy --only hosting:web",
+    "deploy:backend": "gcloud functions deploy get-latest-article --gen2 --runtime=go127 --region=asia-northeast1 --source=backend --entry-point=GetLatestArticle --trigger-http --allow-unauthenticated --project=saidaijimachidukuri-lp-v2 && gcloud run services add-iam-policy-binding get-latest-article --region=asia-northeast1 --member=allUsers --role=roles/run.invoker --project=saidaijimachidukuri-lp-v2"
   }
 }

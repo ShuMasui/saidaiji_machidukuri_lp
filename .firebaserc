@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "saidaijimachidukuri-lp-v2"
+  },
+  "targets": {
+    "saidaijimachidukuri-lp-v2": {
+      "hosting": {
+        "hp": [
+          "saidaijimachidukuri-lp-v2"
+        ],
+        "web": [
+          "saidaijimachidukuri-admin"
+        ]
+      }
+    }
   }
 }

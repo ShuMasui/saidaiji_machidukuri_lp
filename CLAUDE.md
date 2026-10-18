@@ -4,10 +4,11 @@ This file defines the project's development workflow, command guidelines, and co
 
 ## Development Commands
 
-- **Start development server:** `npm run dev` (starts on http://localhost:4321)
-- **Build production bundle:** `npm run build` (builds to `./dist/` directory)
-- **Preview production build:** `npm run preview`
-- **Astro CLI commands:** `npm run astro -- [command]` (e.g., `npm run astro -- check`)
+- **Start HP development server:** `npm run dev:hp` (starts on http://localhost:4321)
+- **Start Admin SPA development server:** `npm run dev:web` (starts on http://localhost:5173)
+- **Start Go Backend locally:** `npm run dev:backend` (starts on http://localhost:8080)
+- **Build all workspaces (`hp`, `web`, `backend`):** `npm run build`
+- **Astro CLI commands:** `npm --prefix hp run astro -- [command]` (e.g., `npm --prefix hp run astro -- check`)
 
 ## Coding & Architectural Guidelines
 
