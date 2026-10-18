@@ -11,7 +11,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# firebase cache & emulator/debug logs
+**/.firebase/
 firebase-debug.log*
+firebase-debug.*.log*
+firestore-debug.log*
+firestore-debug.*.log*
+database-debug.log*
+pubsub-debug.log*
+ui-debug.log*
+pglite-debug.log*
+dataconnect-debug.log*
+*-debug.log*
 
 # environment variables
 **/.env
@@ -23,6 +35,3 @@ firebase-debug.log*
 
 # jetbrains setting folder
 .idea/
-
-# chache
-.firebase
