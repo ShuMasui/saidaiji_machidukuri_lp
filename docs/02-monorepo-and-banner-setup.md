@@ -124,6 +124,6 @@ firebase hosting:sites:create saidaijimachidukuri-admin
 | 対象 | コマンド | 内容 |
 | :--- | :--- | :--- |
 | **Firestore ルール** | `npm run deploy:firestore` | `firestore.rules` を反映 |
-| **Functions (`backend`)** | `npm run deploy:backend` | Go 関数 `get-latest-article` を `asia-northeast1` にデプロイ |
+| **Functions (`backend`)** | `npm run deploy:backend` | Go 関数 `backend-functions`（エントリーポイント `Handler`）を `asia-northeast1` にデプロイ |
 | **管理画面 (`web`)** | `npm run deploy:web` | `web/dist` をビルドし `hosting:web` へデプロイ |
 | **公式HP (`hp`)** | `npm run deploy:hp` | `hp/dist` をビルドし `hosting:hp` へデプロイ（または `git push` で App Hosting 自動デプロイ） |

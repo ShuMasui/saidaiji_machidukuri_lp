@@ -10,9 +10,9 @@
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "rewrites": [
         {
-          "source": "/api/latest-article",
+          "source": "/api/**",
           "run": {
-            "serviceId": "get-latest-article",
+            "serviceId": "backend-functions",
             "region": "asia-northeast1"
           }
         }

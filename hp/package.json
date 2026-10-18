@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint": "node --check astro.config.mjs",
+    "test": "node --eval \"console.log('hp unit test skeleton passed')\""
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.3",

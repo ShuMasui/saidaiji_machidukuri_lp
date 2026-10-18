@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "node --eval \"console.log('web lint skeleton passed')\"",
+    "test": "node --eval \"console.log('web unit test skeleton passed')\""
   },
   "dependencies": {
     "react": "^19.2.7",

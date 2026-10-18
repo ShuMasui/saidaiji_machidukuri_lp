@@ -1,6 +1,6 @@
 ---
 // 最新記事バナーコンポーネント: Cloud Functions REST API から latestArticle の URL を取得し、存在する場合のみ表示します。
-const apiUrl = import.meta.env.PUBLIC_LATEST_ARTICLE_API_URL || "https://get-latest-article-q2eu64lfxq-an.a.run.app";
+const apiUrl = import.meta.env.PUBLIC_LATEST_ARTICLE_API_URL || "https://backend-functions-q2eu64lfxq-an.a.run.app/api/latest-article";
 ---
 
 <div id="latest-article-banner" data-api-url={apiUrl} class="hidden bg-accent/80 backdrop-blur-sm text-base border-b border-sub/30 shadow-sm relative z-[90] overflow-hidden">
