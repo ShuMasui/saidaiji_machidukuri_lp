@@ -13,7 +13,7 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
-	http.HandleFunc("/", backend.GetLatestArticle)
+	http.HandleFunc("/", backend.Handler)
 	log.Printf("Listening on port %s", port)
 	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
