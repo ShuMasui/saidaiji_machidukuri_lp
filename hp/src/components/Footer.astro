@@ -1,5 +1,7 @@
 ---
 // Scoped footer component refactored with Tailwind CSS v4
+import { Image } from 'astro:assets';
+import logoHorizontal from '../assets/logo/logo-horizontal.png';
 ---
 
 <footer class="bg-main text-base py-16 border-t-3 border-sub font-sans">
@@ -7,10 +9,14 @@
     
     <!-- Left Column: Logo and description -->
     <div class="flex flex-col gap-4 items-center lg:items-start text-center lg:text-left">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center justify-center w-9 h-9 bg-accent text-base font-mincho font-bold text-xl rounded">西</span>
-        <span class="font-mincho font-bold text-lg leading-tight tracking-wide">西大寺北地域<br/>まちづくり協議会</span>
-      </div>
+      <!-- 濃紺の背景に合わせて、紺色のロゴをCSSで白抜きにする -->
+      <Image
+        src={logoHorizontal}
+        alt="西大寺北地域まちづくり協議会"
+        width={676}
+        quality="high"
+        class="w-full max-w-[338px] h-auto brightness-0 invert"
+      />
       <p class="text-xs opacity-80 max-w-[380px] leading-relaxed">
         奈良市西大寺北地域の伝統を守り、住民とともに温かい未来を創り出す活動を行っています。
       </p>
