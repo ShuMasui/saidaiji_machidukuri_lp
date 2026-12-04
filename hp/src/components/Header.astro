@@ -1,15 +1,22 @@
 ---
 // Scoped header component refactored with Tailwind CSS v4
+import { Image } from 'astro:assets';
+import logoHorizontal from '../assets/logo/logo-horizontal.png';
 import LatestArticleBanner from './LatestArticleBanner.astro';
 ---
 
 <header id="site-header" class="fixed top-0 left-0 w-full bg-base/80 backdrop-blur-md border-b border-sub/20 z-[100] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
   <div class="container h-[65px] flex items-center justify-between">
     <div class="flex items-center">
-      <a href="/" class="flex items-center gap-3">
-        <!-- Stamp-like logo -->
-        <span class="inline-flex items-center justify-center w-8 h-8 bg-accent text-base font-mincho font-bold text-lg rounded border border-accent shadow-[0_2px_5px_rgba(209,59,46,0.3)]">西</span>
-        <span class="font-mincho font-bold text-lg text-main tracking-wide max-w-[220px] md:max-w-none truncate">西大寺北地域まちづくり協議会</span>
+      <a href="/" class="flex items-center">
+        <Image
+          src={logoHorizontal}
+          alt="西大寺北地域まちづくり協議会"
+          width={676}
+          quality="high"
+          loading="eager"
+          class="w-[min(282px,calc(100vw-90px))] sm:w-[282px] lg:w-[338px] h-auto"
+        />
       </a>
     </div>
     

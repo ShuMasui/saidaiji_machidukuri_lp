@@ -33,7 +33,7 @@ const resolvedImage = image
   ? (typeof image === 'string'
       ? (image.startsWith('http') ? image : new URL(image, Astro.site || 'https://saidaiji-machidukuri.com/').toString())
       : new URL(image.src, Astro.site || 'https://saidaiji-machidukuri.com/').toString())
-  : new URL('/favicon.ico', Astro.site || 'https://saidaiji-machidukuri.com/').toString();
+  : new URL('/favicon.png', Astro.site || 'https://saidaiji-machidukuri.com/').toString();
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -52,7 +52,7 @@ const articleJsonLd = {
     "name": "西大寺北地域まちづくり協議会",
     "logo": {
       "@type": "ImageObject",
-      "url": new URL('/favicon.svg', Astro.site || 'https://saidaiji-machidukuri.com/').toString()
+      "url": new URL('/favicon.png', Astro.site || 'https://saidaiji-machidukuri.com/').toString()
     }
   },
   "keywords": tags.length > 0 ? tags.join(', ') : undefined,
