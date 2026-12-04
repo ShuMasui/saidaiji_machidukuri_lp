@@ -66,9 +66,12 @@ web/
 ├── tsconfig.json
 ├── vite.config.ts
 ├── .env.example                                     # 環境変数テンプレート
+├── public/                                          # 静的配信アセット (favicon 類。hp/public と同じ画像)
 └── src/
     ├── main.tsx                                     # エントリーポイント & アプリケーション本体
-    └── index.css                                    # Tailwind CSS v4 (@import "tailwindcss";)
+    ├── index.css                                    # Tailwind CSS v4 (@import "tailwindcss";)
+    ├── vite-env.d.ts                                # Vite の型定義の参照 (画像 import 等)
+    └── assets/                                      # ヘッダー用ロゴ画像
 ```
 
 ### 2.2 厳守すべきルール
@@ -97,10 +100,10 @@ hp/
 ├── astro.config.mjs
 ├── package.json
 ├── tsconfig.json
-├── public/                                          # 静的配信アセット (和紙背景等)
+├── public/                                          # 静的配信アセット (和紙背景、favicon 類等)
 └── src/
     ├── content.config.ts                            # Content Collections スキーマ定義
-    ├── assets/                                      # Astro Image 最適化対象アセット
+    ├── assets/                                      # Astro Image 最適化対象アセット (ロゴは assets/logo/)
     ├── components/                                  # UIコンポーネント (.astro)
     │   ├── Header.astro                             # 固定ヘッダー (内部に LatestArticleBanner を内包)
     │   ├── LatestArticleBanner.astro                # 最新記事バナーコンポーネント
