@@ -256,7 +256,7 @@ function App() {
               <button
                 onClick={() => updateLatestArticle(inputUrl, inputTitle)}
                 disabled={loading || !inputUrl.trim()}
-                className="bg-[#d13b2e] text-white text-sm font-bold px-5 py-2.5 rounded hover:opacity-90 disabled:opacity-40 cursor-pointer"
+                className="bg-[#02396d] text-white text-sm font-bold px-5 py-2.5 rounded hover:opacity-90 disabled:opacity-40 cursor-pointer"
               >
                 このURLでバナーを公開・更新
               </button>
