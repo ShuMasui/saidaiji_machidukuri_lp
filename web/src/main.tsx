@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import logoHorizontal from './assets/logo-horizontal.png';
 import './index.css';
 
 // Firebase JS SDK via official gstatic CDN (keeps local bundle tiny & zero external npm deps needed)
@@ -123,19 +124,23 @@ function App() {
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-12">
-      <header className="flex items-center justify-between border-b border-[#c5a059]/40 pb-4 mb-8">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center justify-center w-8 h-8 bg-[#d13b2e] text-white font-bold rounded">
-            西
-          </span>
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#c5a059]/40 pb-4 mb-8">
+        <div className="flex flex-col gap-2">
+          <img
+            src={logoHorizontal}
+            alt="西大寺北地域まちづくり協議会"
+            width={240}
+            height={34}
+            className="w-[240px] h-auto"
+          />
           <h1 className="text-xl font-bold text-[#1c2a39]">最新記事バナー管理ツール</h1>
         </div>
         {user && (
-          <div className="flex items-center gap-3 text-sm">
-            <span className="text-gray-600">{user.email}</span>
+          <div className="flex items-center gap-3 text-sm min-w-0">
+            <span className="text-gray-600 break-all">{user.email}</span>
             <button
               onClick={handleLogout}
-              className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 cursor-pointer"
+              className="shrink-0 px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 cursor-pointer"
             >
               ログアウト
             </button>
