@@ -1,0 +1,9 @@
+{
+  "name": "pr-creater-scripts",
+  "private": true,
+  "type": "module",
+  "description": "pr-creater スキルのスクショ撮影用。ブラウザはインストール済みの Google Chrome を使う（playwright のブラウザはダウンロードしない）。",
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
