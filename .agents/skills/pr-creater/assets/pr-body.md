@@ -14,5 +14,6 @@
 
 ## デプロイ
 {{例: マージ後、ローカルから fetch してデプロイします}}
+{{スクショを載せた PR なら「比較画像の追加・削除コミットを含むので、Squash and merge でマージしてください」}}
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
