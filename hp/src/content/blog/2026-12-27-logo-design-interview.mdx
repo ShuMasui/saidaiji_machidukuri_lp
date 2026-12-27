@@ -1,12 +1,15 @@
 ---
 title: "地域の「カタチ」から生まれたロゴに込めた想い"
 pubDate: "2026-12-27"
-image: "../../assets/blog/2026-12-27-logo-design-interview/hero.jpeg"
+image: "../../assets/blog/2026-12-27-logo-design-interview/hero.png"
 description: "「西大寺北地域まちづくり協議会」ロゴデザイン デザイナーへインタビュー"
 tags: ["ロゴマーク", "デザイン", "インタビュー", "まちづくり"]
 ---
 
-import { Image } from "astro:assets";
+import ArticleImages from "../../components/ArticleImages.astro";
+import areaMap from "../../assets/blog/2026-12-27-logo-design-interview/area-map.jpeg";
+import crayonSketch from "../../assets/blog/2026-12-27-logo-design-interview/crayon-sketch.jpeg";
+import logoIntroduction from "../../assets/blog/2026-12-27-logo-design-interview/logo-introduction.jpeg";
 import designerPhoto from "../../assets/blog/2026-12-27-logo-design-interview/designer-ueura.jpeg";
 
 西大寺北地域まちづくり協議会のロゴマークが完成しました。
@@ -28,7 +31,12 @@ import designerPhoto from "../../assets/blog/2026-12-27-logo-design-interview/de
 
 まずはトレース（なぞる）。しかしながら綺麗な線でトレースしても面白くない。そこは遊び心で太い鉛筆やクレヨンで実験。自然と素朴でやさしい線に変わっていきます。さらに塗ってみたり、「ん〜。もうひと遊びしたいな」と。そこで同じカタチを重ねてみる。。。すると風景が見えて来ました。「まるで、大人が子供に寄り添っているよう」「子供が安心して前を向いているよう」。「安心感」「世代間」「寄り添い」「未来」。協議会が目指す想いと重なるワードが次々と見えてきました。
 
-![クレヨンで描かれた、動物のようなまちのカタチのロゴ原画](../../assets/blog/2026-12-27-logo-design-interview/crayon-sketch.jpeg)
+<ArticleImages
+  images={[
+    { src: areaMap, alt: "動物のようなカタチをした、西大寺北学区の実際の区域図" },
+    { src: crayonSketch, alt: "クレヨンで描かれた、動物のようなまちのカタチのロゴ原画" },
+  ]}
+/>
 
 ## 見え方と機能性を整えて完成へ
 
@@ -40,11 +48,14 @@ import designerPhoto from "../../assets/blog/2026-12-27-logo-design-interview/de
 
 自分自身が子育て世代として、十数年前から西大寺北地域にお世話になっている立場です。お年寄りも含めご近所さんからは子供達が赤ちゃんの頃から知ってくださっていて、今でもよく声をかけてくださるのでとても安心感があり感謝しています。そんな安心感がもっと広がって、大きな家族のような地域になってくれたら楽しいですね。
 
-![完成したSAI-KITAのロゴと、まちのカタチから生まれたマークの紹介](../../assets/blog/2026-12-27-logo-design-interview/logo-introduction.jpeg)
+<ArticleImages
+  images={[{ src: logoIntroduction, alt: "完成したSAI-KITAのロゴと、まちのカタチから生まれたマークの紹介" }]}
+  width={440}
+/>
 
 ## デザイナープロフィール
 
-<Image src={designerPhoto} alt="デザイナーの上浦智宏さん" width={360} densities={[1, 2]} />
+<ArticleImages images={[{ src: designerPhoto, alt: "デザイナーの上浦智宏さん" }]} width={360} />
 
 **上浦智宏**<br />
 design office ubusuna<br />

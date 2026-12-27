@@ -108,6 +108,7 @@ hp/
     │   ├── Header.astro                             # 固定ヘッダー (内部に LatestArticleBanner を内包)
     │   ├── LatestArticleBanner.astro                # 最新記事バナーコンポーネント
     │   ├── Footer.astro
+    │   ├── ArticleImages.astro                      # 記事本文の画像 (1枚表示・横並び。.mdx の記事で使う)
     │   └── BlogCard.astro
     ├── content/blog/                                # 記事 Markdown (YYYY-MM-DD-slug.md)
     ├── layouts/Layout.astro                         # 共通レイアウト・SEO/OGP・カラーテーマ定義
