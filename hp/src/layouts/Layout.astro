@@ -117,7 +117,7 @@ const resolvedOgImage = ogImagePath.startsWith('http')
         const percentText = document.getElementById('loader-percent');
 
         // 最低表示時間（読み込みが先に終わっても、この時間までは表示を続ける）
-        const MIN_DISPLAY_MS = 1500;
+        const MIN_DISPLAY_MS = 1000;
         const shownAt = performance.now();
 
         function hideLoader() {
@@ -136,22 +136,16 @@ const resolvedOgImage = ogImagePath.startsWith('http')
           }, Math.max(250, remaining));
         }
 
-        function initPreload() {
-          const images = Array.from(document.querySelectorAll('img'));
-          const imageSources = new Set();
-          
-          images.forEach(function(img) {
-            if (img.src) imageSources.add(img.src);
-            if (img.srcset) {
-              img.srcset.split(',').forEach(function(s) {
-                const url = s.trim().split(' ')[0];
-                if (url) imageSources.add(url);
-              });
-            }
+        // 待つのは最初の画面に見えている画像だけ。下の方の画像まで先に取りに行くと回線を取り合うので、
+        // それらは各 <img> の遅延読み込み（loading="lazy"）に任せる
+        function waitForVisibleImages() {
+          const images = Array.from(document.images).filter(function(img) {
+            // display: none の画像は読み込まれないことがあるので待たない
+            if (img.getClientRects().length === 0) return false;
+            const rect = img.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom >= 0;
           });
-
-          const srcList = Array.from(imageSources);
-          const total = srcList.length;
+          const total = images.length;
 
           if (total === 0) {
             hideLoader();
@@ -171,11 +165,13 @@ const resolvedOgImage = ogImagePath.startsWith('http')
             }
           }
 
-          srcList.forEach(function(src) {
-            const img = new Image();
-            img.onload = updateProgress;
-            img.onerror = updateProgress;
-            img.src = src;
+          images.forEach(function(img) {
+            if (img.complete) {
+              updateProgress();
+              return;
+            }
+            img.addEventListener('load', updateProgress, { once: true });
+            img.addEventListener('error', updateProgress, { once: true });
           });
 
           // セーフティタイムアウト（最大3秒で自動解除）
@@ -185,9 +181,9 @@ const resolvedOgImage = ogImagePath.startsWith('http')
         }
 
         if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initPreload);
+          document.addEventListener('DOMContentLoaded', waitForVisibleImages);
         } else {
-          initPreload();
+          waitForVisibleImages();
         }
       })();
     </script>
