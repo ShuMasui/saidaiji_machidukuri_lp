@@ -116,18 +116,24 @@ const resolvedOgImage = ogImagePath.startsWith('http')
         const progressBar = document.getElementById('loader-progress');
         const percentText = document.getElementById('loader-percent');
 
+        // 最低表示時間（読み込みが先に終わっても、この時間までは表示を続ける）
+        const MIN_DISPLAY_MS = 1500;
+        const shownAt = performance.now();
+
         function hideLoader() {
           if (!loader) return;
           if (progressBar) progressBar.style.width = '100%';
           if (percentText) percentText.textContent = '100%';
 
+          // 最低表示時間の残りを待つ。すでに過ぎていれば、100%を見せる250msだけ待って解除する
+          const remaining = MIN_DISPLAY_MS - (performance.now() - shownAt);
           setTimeout(function() {
             loader.classList.add('opacity-0');
             setTimeout(function() {
               loader.style.display = 'none';
               loader.style.pointerEvents = 'none';
             }, 700);
-          }, 250);
+          }, Math.max(250, remaining));
         }
 
         function initPreload() {
